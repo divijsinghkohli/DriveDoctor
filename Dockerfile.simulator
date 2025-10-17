@@ -1,0 +1,41 @@
+# DriveDoctor Simulator Dockerfile
+FROM python:3.11-slim
+
+# Set working directory
+WORKDIR /app
+
+# Install system dependencies including fio
+RUN apt-get update && apt-get install -y \
+    fio \
+    gcc \
+    g++ \
+    libpq-dev \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy requirements and install Python dependencies
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy simulation code
+COPY simulation/ ./simulation/
+COPY backend/ ./backend/
+
+# Create directories for data and logs
+RUN mkdir -p /app/data /app/logs /tmp
+
+# Set environment variables
+ENV PYTHONPATH=/app
+ENV PYTHONUNBUFFERED=1
+ENV API_URL=http://backend:8000
+ENV SIMULATION_MODE=continuous
+
+# Create test file for fio
+RUN dd if=/dev/zero of=/tmp/test_file_ssd_001 bs=1M count=1024 2>/dev/null || true
+RUN dd if=/dev/zero of=/tmp/test_file_ssd_002 bs=1M count=1024 2>/dev/null || true
+RUN dd if=/dev/zero of=/tmp/test_file_ssd_003 bs=1M count=1024 2>/dev/null || true
+RUN dd if=/dev/zero of=/tmp/test_file_ssd_004 bs=1M count=1024 2>/dev/null || true
+RUN dd if=/dev/zero of=/tmp/test_file_ssd_005 bs=1M count=1024 2>/dev/null || true
+
+# Run the simulator
+CMD ["python", "simulation/scripts/ssd_simulator.py"]

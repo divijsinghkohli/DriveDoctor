@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom styles for DriveDoctor */
+.health-indicator {
+  @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+}
+
+.health-healthy {
+  @apply bg-green-100 text-green-800;
+}
+
+.health-degrading {
+  @apply bg-yellow-100 text-yellow-800;
+}
+
+.health-failing {
+  @apply bg-red-100 text-red-800;
+}
+
+.health-critical {
+  @apply bg-red-200 text-red-900;
+}
+
+.metric-card {
+  @apply bg-white overflow-hidden shadow rounded-lg;
+}
+
+.metric-card-header {
+  @apply px-4 py-5 sm:p-6;
+}
+
+.metric-card-title {
+  @apply text-sm font-medium text-gray-500 truncate;
+}
+
+.metric-card-value {
+  @apply mt-1 text-3xl font-semibold text-gray-900;
+}
+
+.chart-container {
+  @apply bg-white p-6 rounded-lg shadow;
+}
+
+.status-badge {
+  @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+}
+
+.status-online {
+  @apply bg-green-100 text-green-800;
+}
+
+.status-offline {
+  @apply bg-gray-100 text-gray-800;
+}
+
+.status-degrading {
+  @apply bg-yellow-100 text-yellow-800;
+}
+
+.status-failing {
+  @apply bg-red-100 text-red-800;
+}
+
+/* Loading spinner */
+.spinner {
+  @apply animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600;
+}
+
+/* Custom scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  @apply bg-gray-100 rounded;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 rounded;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-400;
+}
